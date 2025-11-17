@@ -26,7 +26,7 @@ A Telegram bot that integrates with Bitrix24 CRM to help managers track and resp
 1. **Clone or download the project**
 
 ```powershell
-cd "c:\Users\zhexa\OneDrive\Рабочий стол\code\testing"
+cd "BitrixBot"
 ```
 
 2. **Create virtual environment with Python 3.11**
@@ -110,6 +110,8 @@ python bot.py
 1. **Automatic Monitoring**: 
    - Bot checks Bitrix24 every 10 minutes (or custom interval)
    - Finds leads with status "NEW" created more than 2 hours ago
+   - <img width="608" height="944" alt="image" src="https://github.com/user-attachments/assets/64617cd9-09fe-4c63-a21b-69120e713851" />
+
 
 2. **Notification**: 
    - Sends a message to the manager with lead details
@@ -119,6 +121,8 @@ python bot.py
    - **✅ Called**: Adds comment "Manager called" to the lead in Bitrix24
    - **💬 Wrote**: Adds comment "Manager wrote" to the lead in Bitrix24
    - **⏳ Postpone 2h**: Creates a task in Bitrix24 with 2-hour deadline for follow-up
+   - <img width="1519" height="890" alt="image" src="https://github.com/user-attachments/assets/0f367342-297b-44bb-9448-3f8ab49b8315" />
+
 
 ## 📁 Project Structure
 
@@ -173,31 +177,6 @@ Edit `.env` file to customize:
 - Callback queries for button handling
 - HTML message formatting
 
-## 🐛 Troubleshooting
-
-### Bot doesn't start
-
-- Check that all environment variables are set correctly in `.env`
-- Verify Python version (3.8+)
-- Ensure all dependencies are installed: `pip install -r requirements.txt`
-
-### Not receiving notifications
-
-- Verify `TELEGRAM_MANAGER_ID` is correct (use @userinfobot)
-- Check that you've started a conversation with your bot (send `/start`)
-- Review bot logs for errors
-
-### Bitrix24 actions fail
-
-- Verify webhook URL is correct and includes trailing slash
-- Check webhook permissions include CRM and Tasks
-- Test webhook in Bitrix24 settings
-
-### Invalid phone or missing data
-
-- Some leads may not have phone numbers - they will show as "N/A"
-- Check Bitrix24 lead fields configuration
-
 ## 📊 Logging
 
 The bot logs all activities to console:
@@ -206,21 +185,8 @@ The bot logs all activities to console:
 - Button actions and their results
 - Errors and warnings
 
-## 🔒 Security Notes
 
-- Never commit `.env` file to version control
-- Keep your bot token and webhook URL private
-- Use environment variables for all sensitive data
-- The `.gitignore` file excludes `.env` automatically
 
-## 📞 Support
 
-For issues or questions, contact: [@webrocketpm](https://t.me/webrocketpm)
 
-## 📄 License
 
-This project is created as a test task and is free to use and modify.
-
----
-
-**Note**: This bot is designed for a single manager. For multi-user scenarios, additional authorization logic would be needed.
